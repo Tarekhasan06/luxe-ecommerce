@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ink-700/60;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100;
+    font-feature-settings: 'ss01' on, 'ss02' on;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-ink-50;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 select-none disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-gold-gradient text-ink-950 px-6 py-3 shadow-glow hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply btn bg-ink-800 text-ink-50 border border-ink-600 px-6 py-3 hover:bg-ink-700 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-100 border border-ink-600/70 px-5 py-2.5 hover:bg-ink-800/60;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 text-red-400 border border-red-500/30 px-5 py-2.5 hover:bg-red-500/20;
+  }
+  .btn-sm {
+    @apply !px-4 !py-2 text-sm;
+  }
+
+  .card {
+    @apply bg-ink-900/80 border border-ink-700/60 rounded-2xl shadow-card backdrop-blur-sm;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-ink-850 border border-ink-600 px-4 py-3 text-ink-50 placeholder:text-ink-400 outline-none transition-colors focus:border-gold-400 focus:ring-1 focus:ring-gold-400/50;
+  }
+  .label {
+    @apply block text-sm font-medium text-ink-300 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-gold {
+    @apply badge bg-gold-400/15 text-gold-300 border border-gold-400/25;
+  }
+  .badge-accent {
+    @apply badge bg-accent-400/15 text-accent-300 border border-accent-400/25;
+  }
+  .badge-red {
+    @apply badge bg-red-500/15 text-red-400 border border-red-500/25;
+  }
+  .badge-neutral {
+    @apply badge bg-ink-700/70 text-ink-200 border border-ink-600;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-ink-800 rounded-xl;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+.habijabi-hero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: radial-gradient(ellipse at 12% 110%, #145755, transparent 65%), #093235;
+  color: #fff;
+}
+.hero-copy { align-self: center; padding: clamp(2rem, 5vw, 5rem); }
+.hero-copy h1 { margin: 1.1rem 0; font-size: clamp(2.75rem, 5.1vw, 4.8rem); line-height: .98; letter-spacing: -.055em; font-weight: 750; }
+.hero-copy h1 span { color: #a1e9d9; }
+.hero-copy p { max-width: 24rem; line-height: 1.6; color: #d8e9e5; }
+.hero-action { display: inline-flex; align-items: center; gap: .75rem; border-radius: 999px; padding: .85rem 1.3rem; background: #b3eee1; color: #093b38; font-size: .94rem; font-weight: 700; }
+.hero-action:hover { background: #dcfff5; }
+.hero-photo { position: relative; display: block; min-height: 22rem; }
+.hero-photo img { display: block; width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 50% 53%; }
+.hero-caption { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 3rem 1.6rem 1.3rem; background: linear-gradient(transparent, rgba(8,24,26,.85)); color: white; font-weight: 600; }
+.hero-photo:hover .hero-caption { text-decoration: underline; }
+@media (max-width: 700px) {
+  .habijabi-hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 2rem 1.4rem; }
+  .hero-photo { min-height: 0; aspect-ratio: 1.7; }
+}
